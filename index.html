@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>All My Love For You 💛</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+<style>
+  /* ===== GLOBAL ===== */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --pink: #ff85a1;
+    --soft-pink: #ffb3c6;
+    --yellow: #ffe066;
+    --mint: #b5ead7;
+    --lavender: #c9b8ff;
+    --peach: #ffd6a5;
+    --sky: #a0d8ef;
+    --white: #fff9fb;
+    --font: 'Nunito', sans-serif;
+  }
+
+  body {
+    font-family: var(--font);
+    overflow: hidden;
+    background: var(--white);
+    height: 100vh; width: 100vw;
+    position: relative;
+  }
+
+  /* ===== PAGE SYSTEM ===== */
+  .page {
+    position: fixed; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.7s ease;
+    overflow: hidden;
+  }
+  .page.active { opacity: 1; pointer-events: all; }
+
+  /* ===== PAGE 1 — HOME ===== */
+  #page1 {
+    background: linear-gradient(180deg, #87ceeb 0%, #b8e4f9 35%, #d4f5e9 60%, #a8d8a8 85%, #7fbf7f 100%);
+    flex-direction: column;
+  }
+
+  /* Nature SVG scene */
+  .nature-bg {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+  }
+
+  .home-content {
+    position: relative; z-index: 10;
+    display: flex; flex-direction: column; align-items: center; gap: 32px;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .main-title {
+    font-size: clamp(2.8rem, 8vw, 6rem);
+    font-weight: 900;
+    color: #fff;
+    text-shadow:
+      0 0 30px rgba(255,133,161,0.8),
+      0 0 60px rgba(255,133,161,0.4),
+      3px 3px 0 rgba(255,100,130,0.4);
+    letter-spacing: 2px;
+    line-height: 1.15;
+    animation: titleFloat 3s ease-in-out infinite;
+  }
+
+  @keyframes titleFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .main-title span {
+    background: linear-gradient(135deg, #ff85a1, #ffb347, #ffe066, #b5ead7, #a0d8ef, #c9b8ff, #ff85a1);
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: rainbowShift 4s ease infinite;
+    filter: drop-shadow(0 0 20px rgba(255,133,161,0.6));
+  }
+
+  @keyframes rainbowShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .next-btn {
+    font-family: var(--font);
+    font-size: 1.3rem;
+    font-weight: 800;
+    padding: 16px 40px;
+    border: none; cursor: pointer;
+    border-radius: 50px;
+    background: linear-gradient(135deg, #ff85a1, #ffb3c6, #ffd6a5);
+    color: white;
+    text-shadow: 1px 1px 2px rgba(200,80,100,0.4);
+    box-shadow:
+      0 8px 25px rgba(255,133,161,0.5),
+      0 0 0 4px rgba(255,255,255,0.6) inset;
+    transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.3s, background 0.3s;
+    position: relative; overflow: hidden;
+    letter-spacing: 1px;
+  }
+
+  .next-btn::before {
+    content: '???';
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem;
+    background: linear-gradient(135deg, #c9b8ff, #ff85a1, #ffe066);
+    color: white;
+    opacity: 0;
+    transition: opacity 0.25s;
+    border-radius: 50px;
+  }
+
+  .next-btn:hover {
+    transform: scale(2);
+    box-shadow: 0 16px 50px rgba(255,133,161,0.7), 0 0 0 4px rgba(255,255,255,0.8) inset;
+  }
+
+  .next-btn:hover::before { opacity: 1; }
+
+  .creator-tag {
+    position: fixed; bottom: 20px; right: 24px;
+    font-size: 1rem; font-weight: 700;
+    color: white;
+    text-shadow: 0 1px 8px rgba(180,80,120,0.5);
+    opacity: 0.9;
+    letter-spacing: 1px;
+  }
+
+  /* ===== PAGE 2 — SELECTION ===== */
+  #page2 {
+    background: linear-gradient(135deg, #ffe4ec 0%, #ffd6f0 30%, #e8d5ff 60%, #d5e8ff 100%);
+    flex-direction: column; gap: 40px;
+    overflow: auto;
+  }
+
+  .floating-hearts-bg {
+    position: absolute; inset: 0; pointer-events: none; overflow: hidden;
+  }
+
+  .fh {
+    position: absolute;
+    font-size: clamp(1rem, 3vw, 2rem);
+    animation: floatHeart linear infinite;
+    opacity: 0.4;
+  }
+
+  @keyframes floatHeart {
+    0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.5; }
+    90% { opacity: 0.4; }
+    100% { transform: translateY(-20vh) rotate(360deg); opacity: 0; }
+  }
+
+  .page2-title {
+    font-size: clamp(1.6rem, 4vw, 2.8rem);
+    font-weight: 900;
+    text-align: center;
+    background: linear-gradient(135deg, #ff85a1, #c9b8ff, #a0d8ef);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+    position: relative; z-index: 5;
+  }
+
+  .selection-boxes {
+    display: flex; gap: 30px; flex-wrap: wrap; justify-content: center;
+    position: relative; z-index: 5; padding: 0 20px;
+  }
+
+  .sel-box {
+    width: clamp(200px, 38vw, 280px);
+    height: clamp(180px, 30vw, 240px);
+    border-radius: 28px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    cursor: pointer;
+    font-family: var(--font);
+    font-weight: 900;
+    font-size: clamp(1rem, 2.5vw, 1.3rem);
+    text-align: center;
+    padding: 24px;
+    border: none;
+    transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.3s;
+    position: relative; overflow: hidden;
+    line-height: 1.4;
+  }
+
+  .sel-box.left {
+    background: linear-gradient(135deg, #ff85a1, #ffb3c6, #ffd6a5);
+    color: white;
+    box-shadow: 0 12px 35px rgba(255,133,161,0.5), 0 0 0 3px rgba(255,255,255,0.5) inset;
+    text-shadow: 1px 1px 4px rgba(180,60,90,0.4);
+  }
+
+  .sel-box.right {
+    background: linear-gradient(135deg, #c9b8ff, #a0d8ef, #b5ead7);
+    color: white;
+    box-shadow: 0 12px 35px rgba(180,150,255,0.5), 0 0 0 3px rgba(255,255,255,0.5) inset;
+    text-shadow: 1px 1px 4px rgba(100,60,180,0.3);
+  }
+
+  .sel-box:hover {
+    transform: scale(1.08) translateY(-6px);
+    box-shadow: 0 20px 50px rgba(255,133,161,0.5);
+  }
+
+  .sel-box .box-icon {
+    font-size: 3rem; margin-bottom: 12px;
+  }
+
+  /* ===== BACK BUTTON ===== */
+  .back-btn {
+    position: fixed; top: 18px; left: 18px;
+    z-index: 1000;
+    font-family: var(--font);
+    font-size: 1rem; font-weight: 800;
+    padding: 10px 22px;
+    border-radius: 50px; border: none; cursor: pointer;
+    background: rgba(255,255,255,0.85);
+    color: var(--pink);
+    box-shadow: 0 4px 15px rgba(255,133,161,0.4);
+    transition: transform 0.25s, box-shadow 0.25s;
+    display: none;
+  }
+  .back-btn:hover { transform: scale(1.08); box-shadow: 0 8px 25px rgba(255,133,161,0.5); }
+
+  /* ===== PAGE 3 — ENCOURAGEMENT ===== */
+  #page3 {
+    background: linear-gradient(135deg, #fff0f5 0%, #ffe8f0 50%, #ffd6e8 100%);
+    flex-direction: column; gap: 30px;
+    overflow: auto; align-items: center;
+    padding-bottom: 40px;
+  }
+
+  .page3-title {
+    font-size: clamp(1.5rem, 4vw, 2.4rem);
+    font-weight: 900; text-align: center;
+    padding: 30px 20px 0;
+    background: linear-gradient(135deg, #ff85a1, #ffb347, #c9b8ff);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+    position: relative; z-index: 5;
+  }
+
+  .envelopes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 20px;
+    max-width: 780px; width: 100%;
+    padding: 0 20px;
+    position: relative; z-index: 5;
+  }
+
+  .envelope {
+    width: 100%; aspect-ratio: 4/3;
+    background: linear-gradient(135deg, #fff5f8, #ffe0ea);
+    border-radius: 18px;
+    border: 2.5px solid rgba(255,133,161,0.3);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    cursor: pointer; position: relative;
+    box-shadow: 0 6px 20px rgba(255,133,161,0.2);
+    transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.3s;
+    overflow: hidden;
+  }
+
+  .envelope:hover {
+    transform: scale(1.07) translateY(-4px);
+    box-shadow: 0 12px 30px rgba(255,133,161,0.4);
+  }
+
+  .envelope::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 55%;
+    background: linear-gradient(135deg, #ffb3c6, #ffd6a5, #ffb3c6);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    opacity: 0.6;
+  }
+
+  .env-icon { font-size: 2.4rem; position: relative; z-index: 2; }
+  .env-num {
+    font-size: 0.75rem; font-weight: 800;
+    color: var(--pink); opacity: 0.8;
+    position: absolute; bottom: 8px; right: 12px;
+  }
+
+  .envelope.opened {
+    background: linear-gradient(135deg, #fff0f5, #ffe8f5);
+    border-color: rgba(255,133,161,0.6);
+  }
+
+  /* Note paper popup */
+  .note-overlay {
+    position: fixed; inset: 0;
+    background: rgba(255,200,220,0.35);
+    backdrop-filter: blur(8px);
+    z-index: 500;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.35s;
+  }
+  .note-overlay.visible { opacity: 1; pointer-events: all; }
+
+  .note-paper {
+    background: linear-gradient(160deg, #fff9fb, #fff0f5);
+    border-radius: 24px;
+    padding: 36px 32px 28px;
+    max-width: 420px; width: 90%;
+    position: relative;
+    box-shadow: 0 20px 60px rgba(255,133,161,0.4), 0 0 0 3px rgba(255,180,200,0.3);
+    text-align: center;
+    animation: notePop 0.4s cubic-bezier(0.34,1.56,0.64,1) forwards;
+    border-left: 6px solid var(--pink);
+  }
+
+  @keyframes notePop {
+    from { transform: scale(0.7) rotate(-3deg); opacity: 0; }
+    to { transform: scale(1) rotate(0deg); opacity: 1; }
+  }
+
+  .note-lines {
+    position: absolute; inset: 20px 20px 60px 36px;
+    background: repeating-linear-gradient(transparent, transparent 28px, rgba(255,180,200,0.25) 28px, rgba(255,180,200,0.25) 29px);
+    pointer-events: none;
+  }
+
+  .note-message {
+    font-size: 1.15rem; font-weight: 700;
+    color: #c0557a; line-height: 1.7;
+    position: relative; z-index: 2;
+    margin-top: 8px;
+  }
+
+  .note-close {
+    margin-top: 20px; padding: 10px 28px;
+    border-radius: 50px; border: none; cursor: pointer;
+    font-family: var(--font); font-size: 1rem; font-weight: 800;
+    background: linear-gradient(135deg, #ff85a1, #ffb3c6);
+    color: white;
+    box-shadow: 0 5px 15px rgba(255,133,161,0.4);
+    transition: transform 0.25s;
+  }
+  .note-close:hover { transform: scale(1.1); }
+
+  /* Bubbles animation */
+  .bubble {
+    position: fixed;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, rgba(255,255,255,0.9), rgba(255,200,220,0.4));
+    border: 1.5px solid rgba(255,150,180,0.3);
+    animation: bubbleRise linear forwards;
+    pointer-events: none; z-index: 490;
+  }
+
+  @keyframes bubbleRise {
+    0% { transform: translateY(0) scale(1); opacity: 0.7; }
+    100% { transform: translateY(-90vh) scale(0.5); opacity: 0; }
+  }
+
+  /* ===== PAGE 4 — TICKETS ===== */
+  #page4 {
+    background: linear-gradient(135deg, #f0f8ff 0%, #e8f0ff 40%, #f0e8ff 100%);
+    flex-direction: column; gap: 30px;
+    overflow: auto; align-items: center;
+    padding-bottom: 40px;
+  }
+
+  .page4-title {
+    font-size: clamp(1.5rem, 4vw, 2.4rem);
+    font-weight: 900; text-align: center;
+    padding: 30px 20px 0;
+    background: linear-gradient(135deg, #c9b8ff, #a0d8ef, #ff85a1);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+    position: relative; z-index: 5;
+  }
+
+  .tickets-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 22px;
+    max-width: 900px; width: 100%;
+    padding: 0 20px;
+    position: relative; z-index: 5;
+  }
+
+  .ticket {
+    background: white;
+    border-radius: 18px 18px 18px 18px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(180,150,255,0.2);
+    position: relative;
+    transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.3s;
+  }
+
+  .ticket:hover { transform: translateY(-6px); box-shadow: 0 15px 40px rgba(180,150,255,0.35); }
+
+  .ticket-top {
+    padding: 18px 20px 14px;
+    position: relative;
+    background: linear-gradient(135deg, #c9b8ff, #a0d8ef);
+  }
+
+  .ticket-num {
+    font-size: 0.8rem; font-weight: 900;
+    color: rgba(255,255,255,0.8);
+    letter-spacing: 2px; text-transform: uppercase;
+  }
+
+  .ticket-title {
+    font-size: 1.05rem; font-weight: 900;
+    color: white;
+    text-shadow: 0 1px 4px rgba(100,60,180,0.3);
+    margin-top: 4px; line-height: 1.3;
+  }
+
+  /* Torn edge */
+  .ticket-tear {
+    height: 16px;
+    background: white;
+    position: relative;
+    background: repeating-radial-gradient(circle at center bottom, white 12px, transparent 12px) 0 0 / 24px 16px;
+    margin-top: -1px;
+    filter: drop-shadow(0 -2px 4px rgba(180,150,255,0.1));
+  }
+
+  .ticket-body {
+    padding: 10px 20px 18px;
+    background: white;
+  }
+
+  .ticket-message {
+    font-size: 0.92rem; font-weight: 700;
+    color: #7a6699; line-height: 1.5;
+    min-height: 48px; margin-bottom: 12px;
+    transition: opacity 0.3s;
+  }
+
+  .use-btn {
+    font-family: var(--font); font-size: 0.9rem; font-weight: 800;
+    padding: 9px 22px; border-radius: 50px; border: none; cursor: pointer;
+    background: linear-gradient(135deg, #c9b8ff, #a0d8ef);
+    color: white;
+    box-shadow: 0 5px 15px rgba(180,150,255,0.4);
+    transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.25s, opacity 0.25s;
+    text-shadow: 0 1px 3px rgba(100,60,180,0.3);
+  }
+
+  .use-btn:hover:not(:disabled) { transform: scale(2); box-shadow: 0 10px 30px rgba(180,150,255,0.5); }
+  .use-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  .ticket-used-badge {
+    display: none; align-items: center; gap: 8px;
+    font-weight: 800; color: #5cb85c; font-size: 0.95rem;
+  }
+  .ticket-used-badge.show { display: flex; }
+
+  .ticket-used-note {
+    display: none;
+    font-size: 0.8rem; font-weight: 700;
+    color: #ff85a1; margin-top: 8px; font-style: italic;
+  }
+  .ticket-used-note.show { display: block; }
+
+  .used-overlay {
+    position: absolute; top: 14px; right: 14px;
+    font-size: 2rem; display: none;
+  }
+  .used-overlay.show { display: block; }
+
+  /* ===== CONFIRM POPUP ===== */
+  .confirm-overlay {
+    position: fixed; inset: 0;
+    background: rgba(200,180,255,0.3);
+    backdrop-filter: blur(10px);
+    z-index: 600;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.3s;
+  }
+  .confirm-overlay.visible { opacity: 1; pointer-events: all; }
+
+  .confirm-box {
+    background: linear-gradient(160deg, #fff9ff, #f0e8ff);
+    border-radius: 28px;
+    padding: 36px 32px 28px;
+    max-width: 380px; width: 90%;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(180,150,255,0.4), 0 0 0 3px rgba(200,180,255,0.3);
+    animation: notePop 0.4s cubic-bezier(0.34,1.56,0.64,1);
+  }
+
+  .confirm-title {
+    font-size: 1.3rem; font-weight: 900;
+    color: #7a6699; margin-bottom: 28px; line-height: 1.4;
+  }
+
+  .confirm-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+  .confirm-yes {
+    font-family: var(--font); font-size: 1rem; font-weight: 800;
+    padding: 12px 28px; border-radius: 50px; border: none; cursor: pointer;
+    background: linear-gradient(135deg, #b5ead7, #a0d8ef);
+    color: white; box-shadow: 0 5px 15px rgba(80,200,160,0.35);
+    transition: transform 0.25s; text-shadow: 0 1px 3px rgba(30,100,80,0.2);
+  }
+  .confirm-yes:hover { transform: scale(1.08); }
+
+  .confirm-no {
+    font-family: var(--font); font-size: 1rem; font-weight: 800;
+    padding: 12px 28px; border-radius: 50px; border: none; cursor: pointer;
+    background: rgba(200,200,220,0.4); color: #9985cc;
+    border: 2px solid rgba(180,150,255,0.3);
+    transition: transform 0.25s;
+  }
+  .confirm-no:hover { transform: scale(1.08); }
+
+  /* Already used popup */
+  .used-toast {
+    position: fixed; top: 80px; left: 50%; transform: translateX(-50%) translateY(-20px);
+    background: linear-gradient(135deg, #ff85a1, #ffb3c6);
+    color: white; font-family: var(--font); font-weight: 800; font-size: 1rem;
+    padding: 14px 28px; border-radius: 50px;
+    box-shadow: 0 8px 25px rgba(255,133,161,0.4);
+    z-index: 700; opacity: 0;
+    transition: opacity 0.3s, transform 0.3s;
+    white-space: nowrap;
+  }
+  .used-toast.show {
+    opacity: 1; transform: translateX(-50%) translateY(0);
+  }
+
+  /* Mobile overflow fix */
+  #page3, #page4 {
+    overflow-y: auto;
+    justify-content: flex-start;
+    padding-top: 70px;
+  }
+
+  #page2 { overflow-y: auto; }
+
+  /* Scroll fix for active page */
+  .page.active { overflow-y: auto; }
+
+  /* Back btn visibility */
+  #page2.active ~ .back-btn,
+  #page3.active ~ .back-btn { display: block; }
+</style>
+</head>
+<body>
+
+<!-- ===== PAGE 1: HOME ===== -->
+<div class="page active" id="page1">
+  <svg class="nature-bg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <!-- Sky gradient -->
+    <defs>
+      <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#87ceeb"/>
+        <stop offset="60%" stop-color="#b8e4f9"/>
+        <stop offset="100%" stop-color="#d4f5e9"/>
+      </linearGradient>
+      <linearGradient id="mtn1" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#f9a8d4"/>
+        <stop offset="100%" stop-color="#d97ca0"/>
+      </linearGradient>
+      <linearGradient id="mtn2" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#c8d8f5"/>
+        <stop offset="100%" stop-color="#8faed4"/>
+      </linearGradient>
+      <linearGradient id="mtn3" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#a8d8c0"/>
+        <stop offset="100%" stop-color="#6aab88"/>
+      </linearGradient>
+      <linearGradient id="riverGrad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#7ec8e3" stop-opacity="0.9"/>
+        <stop offset="50%" stop-color="#aae0f5"/>
+        <stop offset="100%" stop-color="#7ec8e3" stop-opacity="0.9"/>
+      </linearGradient>
+      <linearGradient id="grassGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#a8d878"/>
+        <stop offset="100%" stop-color="#6aaa40"/>
+      </linearGradient>
+      <radialGradient id="sunGlow" cx="50%" cy="50%">
+        <stop offset="0%" stop-color="#fffde0" stop-opacity="1"/>
+        <stop offset="60%" stop-color="#ffe680" stop-opacity="0.5"/>
+        <stop offset="100%" stop-color="#ffe680" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <!-- Sky -->
+    <rect width="1440" height="900" fill="url(#skyGrad)"/>
+    <!-- Sun glow -->
+    <circle cx="720" cy="160" r="120" fill="url(#sunGlow)"/>
+    <circle cx="720" cy="160" r="55" fill="#fff9c4" opacity="0.9"/>
+    <!-- Clouds -->
+    <g opacity="0.85">
+      <ellipse cx="250" cy="180" rx="90" ry="40" fill="white"/>
+      <ellipse cx="310" cy="165" rx="60" ry="38" fill="white"/>
+      <ellipse cx="200" cy="190" rx="55" ry="30" fill="white"/>
+    </g>
+    <g opacity="0.8">
+      <ellipse cx="1100" cy="200" rx="100" ry="42" fill="white"/>
+      <ellipse cx="1170" cy="185" rx="65" ry="40" fill="white"/>
+      <ellipse cx="1050" cy="205" rx="60" ry="32" fill="white"/>
+    </g>
+    <g opacity="0.7">
+      <ellipse cx="600" cy="130" rx="70" ry="30" fill="white"/>
+      <ellipse cx="650" cy="118" rx="48" ry="30" fill="white"/>
+    </g>
+    <!-- Pink snow mountains (back) -->
+    <polygon points="100,580 300,220 500,580" fill="url(#mtn1)" opacity="0.75"/>
+    <polygon points="280,580 500,240 720,580" fill="url(#mtn2)" opacity="0.8"/>
+    <!-- Snow caps -->
+    <polygon points="300,220 260,330 340,330" fill="white" opacity="0.75"/>
+    <polygon points="500,240 460,340 540,340" fill="white" opacity="0.7"/>
+    <!-- More mountains (mid) -->
+    <polygon points="650,580 880,280 1100,580" fill="url(#mtn1)" opacity="0.65"/>
+    <polygon points="900,580 1120,310 1340,580" fill="url(#mtn2)" opacity="0.7"/>
+    <polygon points="880,280 840,370 920,370" fill="white" opacity="0.7"/>
+    <polygon points="1120,310 1080,390 1160,390" fill="white" opacity="0.65"/>
+    <!-- Green hills -->
+    <ellipse cx="200" cy="720" rx="380" ry="200" fill="url(#grassGrad)" opacity="0.9"/>
+    <ellipse cx="700" cy="750" rx="450" ry="190" fill="#8fcc58" opacity="0.9"/>
+    <ellipse cx="1250" cy="730" rx="380" ry="200" fill="url(#grassGrad)" opacity="0.9"/>
+    <!-- Ground -->
+    <rect x="0" y="780" width="1440" height="120" fill="#6aaa40"/>
+    <!-- River -->
+    <path d="M 0 700 Q 360 660 720 680 Q 1080 700 1440 660 L 1440 760 Q 1080 790 720 770 Q 360 750 0 790 Z" fill="url(#riverGrad)" opacity="0.85"/>
+    <!-- River shimmer -->
+    <ellipse cx="480" cy="720" rx="80" ry="12" fill="white" opacity="0.3"/>
+    <ellipse cx="900" cy="710" rx="60" ry="10" fill="white" opacity="0.25"/>
+    <!-- Trees (cute) -->
+    <g transform="translate(80,550)">
+      <rect x="-8" y="60" width="16" height="50" fill="#8B5E3C" rx="4"/>
+      <circle cx="0" cy="40" r="48" fill="#5aab4a"/>
+      <circle cx="-20" cy="55" r="32" fill="#6cbb5a"/>
+      <circle cx="22" cy="52" r="35" fill="#6cbb5a"/>
+    </g>
+    <g transform="translate(1340,540)">
+      <rect x="-8" y="60" width="16" height="50" fill="#8B5E3C" rx="4"/>
+      <circle cx="0" cy="40" r="44" fill="#5aab4a"/>
+      <circle cx="-18" cy="55" r="30" fill="#6cbb5a"/>
+      <circle cx="20" cy="52" r="33" fill="#6cbb5a"/>
+    </g>
+    <g transform="translate(1200,580)">
+      <rect x="-7" y="50" width="14" height="45" fill="#8B5E3C" rx="3"/>
+      <circle cx="0" cy="35" r="38" fill="#5aab4a"/>
+    </g>
+    <g transform="translate(200,580)">
+      <rect x="-7" y="50" width="14" height="45" fill="#8B5E3C" rx="3"/>
+      <circle cx="0" cy="35" r="36" fill="#6cbb5a"/>
+    </g>
+    <!-- Flowers -->
+    <g opacity="0.9">
+      <circle cx="350" cy="790" r="8" fill="#ff85a1"/>
+      <circle cx="370" cy="800" r="6" fill="#ffe066"/>
+      <circle cx="420" cy="785" r="7" fill="#ffb3c6"/>
+      <circle cx="800" cy="800" r="8" fill="#c9b8ff"/>
+      <circle cx="830" cy="790" r="7" fill="#ff85a1"/>
+      <circle cx="1050" cy="795" r="8" fill="#ffe066"/>
+      <circle cx="1080" cy="800" r="6" fill="#ffb3c6"/>
+    </g>
+    <!-- Little rainbow -->
+    <path d="M 900 350 Q 1000 230 1100 350" stroke="#ff85a1" stroke-width="5" fill="none" opacity="0.5" stroke-linecap="round"/>
+    <path d="M 910 360 Q 1000 248 1090 360" stroke="#ffe066" stroke-width="5" fill="none" opacity="0.5" stroke-linecap="round"/>
+    <path d="M 920 370 Q 1000 265 1080 370" stroke="#a0d8ef" stroke-width="4" fill="none" opacity="0.45" stroke-linecap="round"/>
+  </svg>
+
+  <div class="home-content">
+    <h1 class="main-title"><span>All My Love For You</span></h1>
+    <button class="next-btn" onclick="goTo('page2')">Wanna know what's next ?</button>
+  </div>
+
+  <div class="creator-tag">Created by : Yuing 💛</div>
+</div>
+
+<!-- ===== PAGE 2: SELECTION ===== -->
+<div class="page" id="page2">
+  <div class="floating-hearts-bg" id="floatingHearts"></div>
+  <h2 class="page2-title">💝 What do you need today? 💝</h2>
+  <div class="selection-boxes">
+    <button class="sel-box left" onclick="goTo('page3')">
+      <div class="box-icon">💌</div>
+      When you need a little push!
+    </button>
+    <button class="sel-box right" onclick="goTo('page4')">
+      <div class="box-icon">🎟️</div>
+      Special tickets
+    </button>
+  </div>
+</div>
+
+<!-- ===== PAGE 3: ENCOURAGEMENT ===== -->
+<div class="page" id="page3">
+  <div class="floating-hearts-bg" id="floatingHeartsP3"></div>
+  <h2 class="page3-title">💛 A little random love from me 💛</h2>
+  <div class="envelopes-grid" id="envelopesGrid"></div>
+</div>
+
+<!-- ===== PAGE 4: TICKETS ===== -->
+<div class="page" id="page4">
+  <h2 class="page4-title">🎟️ Special Tickets Just For You 🎟️</h2>
+  <div class="tickets-grid" id="ticketsGrid"></div>
+</div>
+
+<!-- Back button -->
+<button class="back-btn" id="backBtn" onclick="goBack()">← Back</button>
+
+<!-- Note overlay -->
+<div class="note-overlay" id="noteOverlay" onclick="closeNote(event)">
+  <div class="note-paper" id="notePaper">
+    <div class="note-lines"></div>
+    <p class="note-message" id="noteMessage"></p>
+    <button class="note-close" onclick="closeNote()">Close 🌸</button>
+  </div>
+</div>
+
+<!-- Confirm popup -->
+<div class="confirm-overlay" id="confirmOverlay">
+  <div class="confirm-box">
+    <p class="confirm-title">Are u sure to use it today ? 🎟️</p>
+    <div class="confirm-btns">
+      <button class="confirm-yes" onclick="confirmUse()">Yes, I'm sure! ✨</button>
+      <button class="confirm-no" onclick="closeConfirm()">Later.. 🌸</button>
+    </div>
+  </div>
+</div>
+
+<!-- Used toast -->
+<div class="used-toast" id="usedToast">You've already used this ticket 💖</div>
+
+<script>
+// ===== NAVIGATION =====
+let history_stack = [];
+let currentPage = 'page1';
+
+function goTo(pageId) {
+  history_stack.push(currentPage);
+  document.getElementById(currentPage).classList.remove('active');
+  document.getElementById(pageId).classList.add('active');
+  currentPage = pageId;
+  updateBack();
+  if (pageId === 'page2' || pageId === 'page3') spawnFloatingHearts(pageId === 'page3' ? 'floatingHeartsP3' : 'floatingHearts');
+}
+
+function goBack() {
+  if (!history_stack.length) return;
+  document.getElementById(currentPage).classList.remove('active');
+  const prev = history_stack.pop();
+  document.getElementById(prev).classList.add('active');
+  currentPage = prev;
+  updateBack();
+}
+
+function updateBack() {
+  document.getElementById('backBtn').style.display = currentPage === 'page1' ? 'none' : 'block';
+}
+
+// ===== FLOATING HEARTS =====
+function spawnFloatingHearts(containerId) {
+  const container = document.getElementById(containerId);
+  if (!container || container._started) return;
+  container._started = true;
+  const emojis = ['💕','💖','💗','💓','💞','🌸','✨','💛','🩷'];
+  for (let i = 0; i < 18; i++) {
+    const h = document.createElement('div');
+    h.className = 'fh';
+    h.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    h.style.left = Math.random() * 100 + 'vw';
+    h.style.animationDuration = (8 + Math.random() * 12) + 's';
+    h.style.animationDelay = (Math.random() * 10) + 's';
+    h.style.fontSize = (0.8 + Math.random() * 1.8) + 'rem';
+    container.appendChild(h);
+  }
+}
+
+// ===== ENVELOPES (PAGE 3) =====
+const messages = [
+  "You've got this, my love. I'm always right here cheering you on 💛",
+  "No matter how hard today gets, just remember I'm so proud of you 🥺",
+  "You make my world brighter just by being you ✨",
+  "If you feel tired, come rest with me—I'll be your safe place 🤍",
+  "You're stronger than you think… and way cuter too 😝",
+  "I believe in you more than you believe in yourself sometimes",
+  "Don't be too hard on yourself, okay? You're doing your best already 💖",
+  "Every little thing you do makes me fall for you more and more",
+  "Even on your worst days, you're still amazing to me",
+  "If I could, I'd hug you right now and never let go 🫂",
+  "You and me? We can get through anything together 💪",
+  "Now go do your thing… and don't forget I'm your biggest fan 😆💛"
+];
+
+const envelopeIcons = ['💌','💌','💌','💌','💌','💌','💌','💌','💌','💌','💌','💌'];
+
+function buildEnvelopes() {
+  const grid = document.getElementById('envelopesGrid');
+  messages.forEach((msg, i) => {
+    const env = document.createElement('div');
+    env.className = 'envelope';
+    env.innerHTML = `<div class="env-icon">💌</div><div class="env-num">#${i+1}</div>`;
+    env.onclick = () => openEnvelope(i, msg, env);
+    grid.appendChild(env);
+  });
+}
+
+function openEnvelope(i, msg, el) {
+  el.classList.add('opened');
+  el.querySelector('.env-icon').textContent = '💝';
+  showNote(msg);
+  spawnBubbles();
+}
+
+function showNote(msg) {
+  document.getElementById('noteMessage').textContent = msg;
+  document.getElementById('noteOverlay').classList.add('visible');
+}
+
+function closeNote(e) {
+  if (!e || e.target === document.getElementById('noteOverlay') || e.target.classList.contains('note-close')) {
+    document.getElementById('noteOverlay').classList.remove('visible');
+  }
+}
+
+function spawnBubbles() {
+  for (let i = 0; i < 12; i++) {
+    setTimeout(() => {
+      const b = document.createElement('div');
+      b.className = 'bubble';
+      const size = 15 + Math.random() * 45;
+      b.style.cssText = `
+        width:${size}px; height:${size}px;
+        left:${Math.random()*100}vw; top:${60+Math.random()*30}vh;
+        animation-duration:${3+Math.random()*4}s;
+        animation-delay:${Math.random()*1}s;
+      `;
+      document.body.appendChild(b);
+      setTimeout(() => b.remove(), 8000);
+    }, i * 120);
+  }
+}
+
+// ===== TICKETS (PAGE 4) =====
+const tickets = [
+  { title: '"Wish Ticket"', msg: "You can ask for anything, I'll try my best to make it happen :p" },
+  { title: '"Your Day Ticket"', msg: "One full day where everything is exactly how you want it" },
+  { title: '"Unlimited Call Ticket"', msg: "We stay on call as long as you want, even if we fall asleep together" },
+  { title: '"Unlimited Hug Ticket"', msg: "You can hug me anytime, as many times as you want 🤍" },
+  { title: '"Hold Hands All Day Ticket"', msg: "We won't let go of each other's hands all day 🫶" },
+  { title: '"Have Sex As Many Times As You Want Ticket"', msg: "As many times as you want today 😳💞" },
+  { title: '"Movie Night Ticket"', msg: "We watch a movie together like we're right next to each other 🍿" },
+  { title: '"Special Date Ticket"', msg: "I'll take you on a cute, well-planned date 💐" },
+  { title: '"Clingy Ticket"', msg: "You can be as clingy, teasing, or needy as you want—no complaints 😂" },
+  { title: '"Future Promise Ticket"', msg: "One promise about our future that I'll always keep 💖" }
+];
+
+const ticketGradients = [
+  ['#ff85a1','#ffb3c6'], ['#ffb347','#ffd6a5'], ['#ffe066','#fff0a0'],
+  ['#b5ead7','#a0d8ef'], ['#a0d8ef','#c9b8ff'], ['#c9b8ff','#ffb3c6'],
+  ['#ff85a1','#ffd6a5'], ['#a0d8ef','#b5ead7'], ['#ffb3c6','#c9b8ff'],
+  ['#ffe066','#ffb3c6']
+];
+
+let pendingTicketIndex = null;
+let usedTickets = JSON.parse(localStorage.getItem('usedTickets') || '[]');
+
+function buildTickets() {
+  const grid = document.getElementById('ticketsGrid');
+  tickets.forEach((t, i) => {
+    const used = usedTickets.includes(i);
+    const [c1, c2] = ticketGradients[i];
+    const card = document.createElement('div');
+    card.className = 'ticket';
+    card.id = `ticket-${i}`;
+    card.innerHTML = `
+      <div class="ticket-top" style="background:linear-gradient(135deg,${c1},${c2})">
+        <div class="ticket-num">Ticket #${i+1}</div>
+        <div class="ticket-title">${t.title}</div>
+        <div class="used-overlay ${used ? 'show' : ''}">✅</div>
+      </div>
+      <div class="ticket-tear"></div>
+      <div class="ticket-body">
+        <p class="ticket-message">${t.msg}</p>
+        <div class="ticket-used-badge ${used ? 'show' : ''}">✅ Ticket Used!</div>
+        <div class="ticket-used-note ${used ? 'show' : ''}">Capture this and show it to me najaaa eiei ><</div>
+        <button class="use-btn" id="use-btn-${i}" onclick="clickUseTicket(${i})" ${used ? 'disabled' : ''}>
+          Use this ticket 🎟️
+        </button>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function clickUseTicket(i) {
+  if (usedTickets.includes(i)) {
+    showUsedToast();
+    return;
+  }
+  pendingTicketIndex = i;
+  document.getElementById('confirmOverlay').classList.add('visible');
+}
+
+function confirmUse() {
+  if (pendingTicketIndex === null) return;
+  const i = pendingTicketIndex;
+  usedTickets.push(i);
+  localStorage.setItem('usedTickets', JSON.stringify(usedTickets));
+  // Update UI
+  document.querySelector(`#ticket-${i} .used-overlay`).classList.add('show');
+  document.querySelector(`#ticket-${i} .ticket-used-badge`).classList.add('show');
+  document.querySelector(`#ticket-${i} .ticket-used-note`).classList.add('show');
+  document.getElementById(`use-btn-${i}`).disabled = true;
+  closeConfirm();
+}
+
+function closeConfirm() {
+  document.getElementById('confirmOverlay').classList.remove('visible');
+  pendingTicketIndex = null;
+}
+
+function showUsedToast() {
+  const t = document.getElementById('usedToast');
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// Close confirm on backdrop click
+document.getElementById('confirmOverlay').addEventListener('click', function(e) {
+  if (e.target === this) closeConfirm();
+});
+
+// ===== INIT =====
+buildEnvelopes();
+buildTickets();
+</script>
+</body>
+</html>
